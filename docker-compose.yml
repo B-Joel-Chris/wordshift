@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: wordshift-backend
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+    networks:
+      - wordshift-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: wordshift-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - wordshift-network
+
+networks:
+  wordshift-network:
+    driver: bridge
