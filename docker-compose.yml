@@ -19,7 +19,7 @@ services:
     container_name: wordshift-frontend
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "3000:3000"
     depends_on:
       - backend
     networks:
